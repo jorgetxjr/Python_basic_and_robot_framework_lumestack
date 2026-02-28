@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.1 (Python 3.14.2 on win32)" generated="2026-02-28T09:11:20.588833" rpa="false" schemaversion="5">
+<suite id="s1" name="Tests" source="C:\Users\Jorge\Documents\LumeStack\python_study\robot_framework\tests">
+<suite id="s1-s1" name="Login Steps" source="C:\Users\Jorge\Documents\LumeStack\python_study\robot_framework\tests\login_steps.robot">
+<test id="s1-s1-t1" name="Successful Login" line="14">
+<kw name="Open Browser" owner="SeleniumLibrary" type="SETUP">
+<msg time="2026-02-28T09:11:20.823600" level="INFO">Opening browser 'edge' to base url 'None'.</msg>
+<arg>browser=edge</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-02-28T09:11:20.823372" elapsed="0.763078"/>
+</kw>
+<kw name="I navigate to the login page" owner="login_keywords">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-02-28T09:11:21.588091" level="INFO">Opening url 'https://www.saucedemo.com'</msg>
+<arg>${URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-02-28T09:11:21.587899" elapsed="0.559103"/>
+</kw>
+<arg>${URL_HOME}</arg>
+<status status="PASS" start="2026-02-28T09:11:21.587273" elapsed="0.559974"/>
+</kw>
+<kw name="I Input correct credentials" owner="login_keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=user-name</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-02-28T09:11:22.148974" elapsed="0.054983"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-28T09:11:22.204445" level="INFO">Typing text 'standard_user' into text field 'id=user-name'.</msg>
+<arg>id=user-name</arg>
+<arg>${USERNAME}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-28T09:11:22.204151" elapsed="0.120708"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-28T09:11:22.325911" level="INFO">Typing text 'secret_sauce' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${PASSWORD}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-28T09:11:22.325172" elapsed="0.099449"/>
+</kw>
+<arg>${STD_USER}</arg>
+<arg>${STD_PASSWORD}</arg>
+<status status="PASS" start="2026-02-28T09:11:22.147957" elapsed="0.276830"/>
+</kw>
+<kw name="I click on the login button" owner="login_keywords">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-02-28T09:11:22.425639" level="INFO">Clicking button 'id=login-button'.</msg>
+<arg>id=login-button</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-28T09:11:22.425409" elapsed="0.114639"/>
+</kw>
+<status status="PASS" start="2026-02-28T09:11:22.425103" elapsed="0.115124"/>
+</kw>
+<kw name="I am logged in" owner="login_keywords">
+<kw name="Get Location" owner="SeleniumLibrary">
+<msg time="2026-02-28T09:11:22.551063" level="INFO">${location} = https://www.saucedemo.com/inventory.html</msg>
+<var>${location}</var>
+<doc>Returns the current browser window URL.</doc>
+<status status="PASS" start="2026-02-28T09:11:22.543417" elapsed="0.007731"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${location}</arg>
+<arg>${URL}/inventory.html</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-02-28T09:11:22.551394" elapsed="0.000732"/>
+</kw>
+<arg>${URL_HOME}</arg>
+<status status="PASS" start="2026-02-28T09:11:22.542823" elapsed="0.009484"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-02-28T09:11:22.552799" elapsed="2.250736"/>
+</kw>
+<status status="PASS" start="2026-02-28T09:11:20.822219" elapsed="3.982321"/>
+</test>
+<test id="s1-s1-t2" name="Unsuccessful login - No Credentials" line="20">
+<kw name="Open Browser" owner="SeleniumLibrary" type="SETUP">
+<msg time="2026-02-28T09:11:24.810365" level="INFO">Opening browser 'edge' to base url 'None'.</msg>
+<arg>browser=edge</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-02-28T09:11:24.809596" elapsed="0.753601"/>
+</kw>
+<kw name="I navigate to the login page" owner="login_keywords">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-02-28T09:11:25.565171" level="INFO">Opening url 'https://www.saucedemo.com'</msg>
+<arg>${URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-02-28T09:11:25.564794" elapsed="0.600407"/>
+</kw>
+<arg>${URL_HOME}</arg>
+<status status="PASS" start="2026-02-28T09:11:25.563768" elapsed="0.601667"/>
+</kw>
+<kw name="I input no credentials" owner="login_keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=user-name</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-02-28T09:11:26.167253" elapsed="0.031015"/>
+</kw>
+<status status="PASS" start="2026-02-28T09:11:26.166615" elapsed="0.031909"/>
+</kw>
+<kw name="I click on the login button" owner="login_keywords">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-02-28T09:11:26.201212" level="INFO">Clicking button 'id=login-button'.</msg>
+<arg>id=login-button</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-28T09:11:26.200566" elapsed="0.118020"/>
+</kw>
+<status status="PASS" start="2026-02-28T09:11:26.199443" elapsed="0.119264"/>
+</kw>
+<kw name="I am able to see the expected error message" owner="login_keywords">
+<kw name="Wait Until Element Contains" owner="SeleniumLibrary">
+<arg>css=h3[data-test="error"]</arg>
+<arg>${ERROR_MESSAGE}</arg>
+<doc>Waits until the element ``locator`` contains ``text``.</doc>
+<status status="PASS" start="2026-02-28T09:11:26.319418" elapsed="0.024728"/>
+</kw>
+<arg>Epic sadface: Username is required</arg>
+<status status="PASS" start="2026-02-28T09:11:26.319073" elapsed="0.025272"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-02-28T09:11:26.344800" elapsed="2.174888"/>
+</kw>
+<status status="PASS" start="2026-02-28T09:11:24.807625" elapsed="3.712426"/>
+</test>
+<test id="s1-s1-t3" name="Unsuccessful login - No Password" line="26">
+<kw name="Open Browser" owner="SeleniumLibrary" type="SETUP">
+<msg time="2026-02-28T09:11:28.521803" level="INFO">Opening browser 'edge' to base url 'None'.</msg>
+<arg>browser=edge</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-02-28T09:11:28.521598" elapsed="0.770745"/>
+</kw>
+<kw name="I navigate to the login page" owner="login_keywords">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-02-28T09:11:29.295912" level="INFO">Opening url 'https://www.saucedemo.com'</msg>
+<arg>${URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-02-28T09:11:29.295297" elapsed="0.604025"/>
+</kw>
+<arg>${URL_HOME}</arg>
+<status status="PASS" start="2026-02-28T09:11:29.293762" elapsed="0.605768"/>
+</kw>
+<kw name="I input only the username" owner="login_keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=user-name</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-02-28T09:11:29.900671" elapsed="0.041966"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-28T09:11:29.943395" level="INFO">Typing text 'standard_user' into text field 'id=user-name'.</msg>
+<arg>id=user-name</arg>
+<arg>${USERNAME}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-28T09:11:29.942943" elapsed="0.168917"/>
+</kw>
+<arg>${STD_USER}</arg>
+<status status="PASS" start="2026-02-28T09:11:29.900086" elapsed="0.211975"/>
+</kw>
+<kw name="I click on the login button" owner="login_keywords">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-02-28T09:11:30.113504" level="INFO">Clicking button 'id=login-button'.</msg>
+<arg>id=login-button</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-28T09:11:30.113133" elapsed="0.090808"/>
+</kw>
+<status status="PASS" start="2026-02-28T09:11:30.112597" elapsed="0.091521"/>
+</kw>
+<kw name="I am able to see the expected error message" owner="login_keywords">
+<kw name="Wait Until Element Contains" owner="SeleniumLibrary">
+<arg>css=h3[data-test="error"]</arg>
+<arg>${ERROR_MESSAGE}</arg>
+<doc>Waits until the element ``locator`` contains ``text``.</doc>
+<status status="PASS" start="2026-02-28T09:11:30.205140" elapsed="0.039170"/>
+</kw>
+<arg>Epic sadface: Password is required</arg>
+<status status="PASS" start="2026-02-28T09:11:30.204568" elapsed="0.039869"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-02-28T09:11:30.244808" elapsed="2.199114"/>
+</kw>
+<status status="PASS" start="2026-02-28T09:11:28.521101" elapsed="3.923746"/>
+</test>
+<test id="s1-s1-t4" name="Unsuccessful login - No Login user" line="32">
+<kw name="Open Browser" owner="SeleniumLibrary" type="SETUP">
+<msg time="2026-02-28T09:11:32.450403" level="INFO">Opening browser 'edge' to base url 'None'.</msg>
+<arg>browser=edge</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-02-28T09:11:32.449686" elapsed="0.793087"/>
+</kw>
+<kw name="I navigate to the login page" owner="login_keywords">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-02-28T09:11:33.243999" level="INFO">Opening url 'https://www.saucedemo.com'</msg>
+<arg>${URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-02-28T09:11:33.243722" elapsed="0.515893"/>
+</kw>
+<arg>${URL_HOME}</arg>
+<status status="PASS" start="2026-02-28T09:11:33.243297" elapsed="0.516557"/>
+</kw>
+<kw name="I input only the password" owner="login_keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=user-name</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-02-28T09:11:33.762235" elapsed="0.028144"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-28T09:11:33.791020" level="INFO">Typing text 'secret_sauce' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${PASSWORD}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-28T09:11:33.790651" elapsed="0.139491"/>
+</kw>
+<arg>${STD_PASSWORD}</arg>
+<status status="PASS" start="2026-02-28T09:11:33.761327" elapsed="0.168996"/>
+</kw>
+<kw name="I click on the login button" owner="login_keywords">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-02-28T09:11:33.931460" level="INFO">Clicking button 'id=login-button'.</msg>
+<arg>id=login-button</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-28T09:11:33.931175" elapsed="0.105850"/>
+</kw>
+<status status="PASS" start="2026-02-28T09:11:33.930758" elapsed="0.106396"/>
+</kw>
+<kw name="I am able to see the expected error message" owner="login_keywords">
+<kw name="Wait Until Element Contains" owner="SeleniumLibrary">
+<arg>css=h3[data-test="error"]</arg>
+<arg>${ERROR_MESSAGE}</arg>
+<doc>Waits until the element ``locator`` contains ``text``.</doc>
+<status status="PASS" start="2026-02-28T09:11:34.037992" elapsed="0.024122"/>
+</kw>
+<arg>Epic sadface: Username is required</arg>
+<status status="PASS" start="2026-02-28T09:11:34.037576" elapsed="0.024659"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-02-28T09:11:34.062596" elapsed="2.177645"/>
+</kw>
+<status status="PASS" start="2026-02-28T09:11:32.447811" elapsed="3.793416"/>
+</test>
+<test id="s1-s1-t5" name="Unsuccessful login - Wrong Username and Password" line="38">
+<kw name="Open Browser" owner="SeleniumLibrary" type="SETUP">
+<msg time="2026-02-28T09:11:36.246834" level="INFO">Opening browser 'edge' to base url 'None'.</msg>
+<arg>browser=edge</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-02-28T09:11:36.246041" elapsed="0.807209"/>
+</kw>
+<kw name="I navigate to the login page" owner="login_keywords">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2026-02-28T09:11:37.056018" level="INFO">Opening url 'https://www.saucedemo.com'</msg>
+<arg>${URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2026-02-28T09:11:37.055278" elapsed="0.543089"/>
+</kw>
+<arg>${URL_HOME}</arg>
+<status status="PASS" start="2026-02-28T09:11:37.054222" elapsed="0.544308"/>
+</kw>
+<kw name="I Input wrong credentials" owner="login_keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=user-name</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-02-28T09:11:37.599851" elapsed="0.109261"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-28T09:11:37.709966" level="INFO">Typing text 'wrong_user' into text field 'id=user-name'.</msg>
+<arg>id=user-name</arg>
+<arg>${WRONG_USERNAME}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-28T09:11:37.709442" elapsed="0.163952"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-28T09:11:37.873911" level="INFO">Typing text 'wrong_password' into text field 'id=password'.</msg>
+<arg>id=password</arg>
+<arg>${WRONG_PASSWORD}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-28T09:11:37.873582" elapsed="0.075752"/>
+</kw>
+<arg>wrong_user</arg>
+<arg>wrong_password</arg>
+<status status="PASS" start="2026-02-28T09:11:37.599105" elapsed="0.350354"/>
+</kw>
+<kw name="I click on the login button" owner="login_keywords">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-02-28T09:11:37.950495" level="INFO">Clicking button 'id=login-button'.</msg>
+<arg>id=login-button</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-28T09:11:37.950266" elapsed="0.072580"/>
+</kw>
+<status status="PASS" start="2026-02-28T09:11:37.949854" elapsed="0.073237"/>
+</kw>
+<kw name="I am able to see the expected error message" owner="login_keywords">
+<kw name="Wait Until Element Contains" owner="SeleniumLibrary">
+<arg>css=h3[data-test="error"]</arg>
+<arg>${ERROR_MESSAGE}</arg>
+<doc>Waits until the element ``locator`` contains ``text``.</doc>
+<status status="PASS" start="2026-02-28T09:11:38.024122" elapsed="0.022549"/>
+</kw>
+<arg>Epic sadface: Username and password do not match any user in this service</arg>
+<status status="PASS" start="2026-02-28T09:11:38.023624" elapsed="0.023200"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-02-28T09:11:38.047276" elapsed="2.178686"/>
+</kw>
+<status status="PASS" start="2026-02-28T09:11:36.244122" elapsed="3.982752"/>
+</test>
+<status status="PASS" start="2026-02-28T09:11:20.627128" elapsed="19.603222"/>
+</suite>
+<status status="PASS" start="2026-02-28T09:11:20.590693" elapsed="19.644744"/>
+</suite>
+<statistics>
+<total>
+<stat pass="5" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Tests" id="s1" pass="5" fail="0" skip="0">Tests</stat>
+<stat name="Login Steps" id="s1-s1" pass="5" fail="0" skip="0">Tests.Login Steps</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
