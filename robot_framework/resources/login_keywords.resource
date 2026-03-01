@@ -1,5 +1,6 @@
 *** Settings ***
 Library    SeleniumLibrary
+Variables    ../variables/variables.py
 
 *** Keywords ***
 I navigate to the login page
@@ -7,16 +8,14 @@ I navigate to the login page
     Go To    ${URL}
 
 I Input correct credentials
-    [Arguments]     ${USERNAME}    ${PASSWORD}
     Wait Until Element Is Visible    id=user-name
-    Input Text    id=user-name    ${USERNAME}    
-    Input Text    id=password    ${PASSWORD}    
+    Input Text    id=user-name    ${LOGIN_DATA["correctData"]["username"]}    
+    Input Text    id=password    ${LOGIN_DATA["correctData"]["password"]}    
 
 I Input wrong credentials
-    [Arguments]     ${WRONG_USERNAME}    ${WRONG_PASSWORD}
     Wait Until Element Is Visible    id=user-name
-    Input Text    id=user-name    ${WRONG_USERNAME}    
-    Input Text    id=password    ${WRONG_PASSWORD}    
+    Input Text    id=user-name    ${LOGIN_DATA["wrongData"]["username"]}    
+    Input Text    id=password    ${LOGIN_DATA["wrongData"]["password"]}    
 
 I click on the login button
     Click Button    id=login-button
@@ -26,19 +25,25 @@ I am logged in
     ${location}    Get Location
     Should Be Equal    ${location}    ${URL}/inventory.html    
 
-I am able to see the expected error message
-    [Arguments]    ${ERROR_MESSAGE}
-    Wait Until Element Contains    css=h3[data-test="error"]    ${ERROR_MESSAGE}
+I am able to see the expected error message for no crendentials
+    Wait Until Element Contains    css=h3[data-test="error"]    ${ERROR_MESSAGES["noUsername"]}
+
+I am able to see the expected error message for no username
+    Wait Until Element Contains    css=h3[data-test="error"]    ${ERROR_MESSAGES["noUsername"]}
+
+I am able to see the expected error message for no password
+    Wait Until Element Contains    css=h3[data-test="error"]    ${ERROR_MESSAGES["noPassword"]}
+
+I am able to see the expected error message for wrong credentials
+    Wait Until Element Contains    css=h3[data-test="error"]    ${ERROR_MESSAGES["wrongUsernamaAndPassword"]}
 
 I input only the username
-    [Arguments]    ${USERNAME}
     Wait Until Element Is Visible    id=user-name
-    Input Text    id=user-name    ${USERNAME}    
+    Input Text    id=user-name    ${LOGIN_DATA["correctData"]["username"]}    
 
 I input only the password
-    [Arguments]    ${PASSWORD}
     Wait Until Element Is Visible    id=user-name
-    Input Text    id=password    ${PASSWORD}
+    Input Text    id=password    ${LOGIN_DATA["correctData"]["password"]}
 
 I input no credentials
     Wait Until Element Is Visible    id=user-name
